@@ -1,9 +1,20 @@
 # k-rpc-sse
 
-**规划中 · Planned** · K0462 · P1 · [MIT](LICENSE)
+K 语言的服务器事件流库。**实验性实现** · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
-K 语言的服务器事件流库，属于「网络服务 / 服务通信」。当前提供设计和验收计划，尚无可导入实现或已通过的测试。
+逐事件解析 SSE 的 data、event 和 id，支持 LF、CRLF、注释与多行拼接。仅消费完整事件，未实现自动重连。
 
-[独立设计](DESIGN.md) · [接口规划](API.md) · [验收用例](ACCEPTANCE.md) · [同领域清单](https://github.com/kense-labs/kense/tree/main/ecosystem/tracks/rpc.md) · [生态主仓库](https://github.com/kense-labs/kense/tree/main/ecosystem)
+## 使用
 
-This is a proposed K library. No runtime or release is available yet.
+```k
+import rpc_sse from "kense-labs/k-rpc-sse@main";
+```
+
+[实际接口](rpc_sse.k) · [端到端调用示例](tests/e2e.k) · [有限域验证与反例](verification/README.md)
+
+```sh
+k run tests/e2e.k
+k run verification/model.k
+```
+
+验证域为0 到 15 字节完整事件及未结束样本，8 种预算。 [原始设计](DESIGN.md)、[接口提案](API.md)与[验收规划](ACCEPTANCE.md)用于追踪后续工作，未覆盖的能力不计为已实现。
