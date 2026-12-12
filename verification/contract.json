@@ -1,0 +1,8 @@
+{
+  "scope": "逐事件解析 SSE 的 data、event 和 id，支持 LF、CRLF、注释与多行拼接。仅消费完整事件，未实现自动重连。",
+  "domain": "0 到 15 字节完整事件及未结束样本，8 种预算。",
+  "mutant": [
+    "        if name == \"data\" { if seen { data.push(10); } data.append(value); seen = true; if data.len > limit { return false; } }",
+    "        if name == \"data\" { if seen { data.push(10); } data.append(value); seen = true; if data.len >= limit { return false; } }"
+  ]
+}
