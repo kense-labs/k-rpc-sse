@@ -12,5 +12,6 @@ fn main() {
     var data: u8[>..] = []; while data.len < body.len { assert(net::read(c, data, 5) > 0); }
     var e = rpc_sse::Event { .. }; var out: u8[>..] = []; assert(rpc_sse::next_event(data, 0, 3, e, out) && out[..] == "a\nb" && e.kind[..] == "update");
     assert(rpc_sse::next_event(data, e.end, 0, e, out) && e.id[..] == "7" && e.end == body.len);
+    assert(!rpc_sse::next_event("data: incomplete\n", 0, 16, e, out));
     print("E2E OK");
 }
