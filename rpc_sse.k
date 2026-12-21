@@ -3,7 +3,7 @@ namespace rpc_sse;
 import std;
 
 struct Event { kind: u8[..63] = "message", id: u8[..127] = "", end: i64 = 0 }
-fn next_event(s: const u8[:], at: i64, limit: i64, e: Event&, out: u8[>..]&) -> bool {
+inline fn next_event(s: const u8[:], at: i64, limit: i64, e: Event&, out: u8[>..]&) -> bool {
     if at < 0 || at >= s.len { return false; }
     var pos = at; var tmp = Event { .. }; tmp.id = e.id; var data = str(""); var seen = false;
     while pos < s.len {
